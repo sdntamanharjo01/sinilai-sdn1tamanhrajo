@@ -109,63 +109,81 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1040px;
-    background: rgba(255, 255, 255, 0.12);
+    max-width: 880px;
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(28px) saturate(170%);
     -webkit-backdrop-filter: blur(28px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 26px;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    box-shadow: 0 32px 80px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    grid-template-columns: 1.05fr 1fr;
+    box-shadow: 0 32px 80px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   }
 
   .login-left {
-    background: linear-gradient(155deg, rgba(2, 132, 199, 0.5) 0%, rgba(29, 78, 216, 0.45) 55%, rgba(15, 23, 42, 0.7) 100%);
+    padding: 40px 36px;
+    background: linear-gradient(155deg, #0c1f4a 0%, #0f3b7a 52%, #0284c7 100%);
     color: #ffffff;
-    padding: 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-left::after {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+    bottom: -60px;
+    right: -60px;
+    pointer-events: none;
+  }
+
+  .login-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 24px;
+  }
+
+  .login-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 12px;
+    font-weight: 600;
+    color: #f0f9ff;
+    backdrop-filter: blur(6px);
+  }
+
+  .login-feature-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
   }
 
   .login-right {
-    padding: 32px 34px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    padding: 40px 36px;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 14px;
-  }
-
-  .quick-demo-btn {
-    width: 100%;
-    text-align: left;
-    padding: 11px 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(255, 255, 255, 0.13);
-    backdrop-filter: blur(10px);
-    color: #ffffff;
-    cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-shadow: 0 4px 14px rgba(2, 6, 23, 0.14);
-  }
-
-  .quick-demo-btn:hover {
-    background: rgba(255, 255, 255, 0.24);
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.55);
-    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.22);
   }
 
   .ios-glass-input {
@@ -1024,7 +1042,10 @@
   }
 
   @media (max-width: 1024px) {
-    .login-card { grid-template-columns: 1fr; }
+    .login-card { grid-template-columns: 1fr; max-width: 480px; }
+    .login-left { padding: 26px 26px 22px; }
+    .login-right { padding: 28px 26px; }
+    .login-feature-list { display: none; }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .grid-3 { grid-template-columns: repeat(1, 1fr); }
     .grid-2 { grid-template-columns: repeat(1, 1fr); }
@@ -1070,90 +1091,60 @@
 <div id="toast-box" class="toast-box"></div>
 
 <!-- ===================================================================== -->
-<!-- GERBANG LOGIN iOS GLASSMORPHISM + IDENTITAS DAPODIK                   -->
+<!-- GERBANG LOGIN SPLIT-SCREEN PROFESIONAL                                -->
 <!-- ===================================================================== -->
 <div id="login-gate" class="login-gate open">
   <div class="login-card">
     <div class="login-left">
       <div>
-        <div style="display:flex; align-items:center; gap:13px; margin-bottom:16px;">
-          <div style="width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.4); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.2);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:22px;">
+          <div style="width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.2);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
           </div>
           <div>
-            <div style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">SiNIlai Pro • e-Rapor SD</div>
-            <div style="font-size:12px; color:#e0f2fe;">Sistem Pengolahan Nilai Terintegrasi Dapodik</div>
+            <div style="font-size:20px; font-weight:800; letter-spacing:-0.02em; line-height:1.15;">SiNIlai Pro <span style="font-size:10px; background:rgba(250,204,21,0.25); color:#fde047; padding:2px 8px; border-radius:999px; border:1px solid rgba(250,204,21,0.4); vertical-align:middle;">e-Rapor SD</span></div>
+            <div style="font-size:11.5px; color:#bae6fd; margin-top:2px;">Kurikulum Merdeka + Mulok</div>
           </div>
         </div>
 
-        <div style="background:rgba(15,23,42,0.34); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:14px 16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div style="font-size:14px; font-weight:800; color:#fde047;">SD NEGERI 1 TAMANHARJO</div>
-            <span style="font-size:10px; font-weight:800; background:rgba(16,185,129,0.28); color:#a7f3d0; border:1px solid rgba(16,185,129,0.45); padding:2px 9px; border-radius:999px;">DAPODIK SYNC</span>
+        <h1 style="font-size:22px; font-weight:800; line-height:1.3; letter-spacing:-0.02em;">SD NEGERI 1 TAMANHARJO</h1>
+        <p style="font-size:12.5px; color:#dbeafe; margin-top:6px; line-height:1.5;">
+          Kecamatan Singosari, Kabupaten Malang • NPSN <strong>20516967</strong>
+        </p>
+
+        <div class="login-feature-list">
+          <div class="login-feature-item">
+            <span class="login-feature-icon">&#9889;</span>
+            <span>Sinkronisasi Cloud Server Real-Time</span>
           </div>
-          <div style="font-size:12px; color:#f0f9ff; margin-top:3px;">Kec. Singosari, Kab. Malang • NPSN: <strong>20516967</strong></div>
-          <div style="font-size:11px; color:#bae6fd; margin-top:4px;">Kurikulum Merdeka + Bahasa Inggris, Mulok &amp; <strong>Koding &amp; AI (Kelas 5–6)</strong></div>
+          <div class="login-feature-item">
+            <span class="login-feature-icon">&#128202;</span>
+            <span>Konversi KKTP &amp; Deskripsi Rapor Otomatis</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="login-feature-icon">&#128101;</span>
+            <span>Multi-Role Guru Kelas, Mapel &amp; Operator</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="login-feature-icon">&#128424;</span>
+            <span>Ekspor Leger Excel (.XLS), CSV &amp; Cetak A4</span>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#e0f2fe; margin-bottom:9px;">
-          Pilih Akun PTK Simulasi (Klik untuk Isi Otomatis):
-        </div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button type="button" class="quick-demo-btn" onclick="fillDemoLogin('admin')">
-            <div>
-              <div style="font-size:12.5px; font-weight:700;">1. Admin / Operator Dapodik Sekolah</div>
-              <div style="font-size:10.5px; color:#e0f2fe;">Akses Penuh Kelas 1–6, Kunci Semester &amp; Impor Excel</div>
-            </div>
-            <span style="font-size:10.5px; font-weight:800; background:#f59e0b; color:#0f172a; padding:3px 10px; border-radius:999px;">Operator</span>
-          </button>
-
-          <button type="button" class="quick-demo-btn" onclick="fillDemoLogin('guru5')">
-            <div>
-              <div style="font-size:12.5px; font-weight:700;">2. Guru Kelas 5 (Bpk. Ahmad Fauzi, S.Pd.)</div>
-              <div style="font-size:10.5px; color:#e0f2fe;">Kelas 5 (Semua Mapel + Koding &amp; AI • Sync Nilai Guru Mapel)</div>
-            </div>
-            <span style="font-size:10.5px; font-weight:800; background:#38bdf8; color:#0f172a; padding:3px 10px; border-radius:999px;">Kelas 5</span>
-          </button>
-
-          <button type="button" class="quick-demo-btn" onclick="fillDemoLogin('mapel_inggris')">
-            <div>
-              <div style="font-size:12.5px; font-weight:700;">3. Guru Mapel Bahasa Inggris (Ibu Siti Aminah, S.Pd.)</div>
-              <div style="font-size:10.5px; color:#e0f2fe;">Khusus Mapel Bahasa Inggris (Kelas 3–6) &rarr; Auto-Sync ke Kelas</div>
-            </div>
-            <span style="font-size:10.5px; font-weight:800; background:#c084fc; color:#0f172a; padding:3px 10px; border-radius:999px;">B. Inggris</span>
-          </button>
-
-          <button type="button" class="quick-demo-btn" onclick="fillDemoLogin('mapel_pai')">
-            <div>
-              <div style="font-size:12.5px; font-weight:700;">4. Guru Mapel PAI &amp; Budi Pekerti (Bpk. M. Yusuf, S.Pd.I.)</div>
-              <div style="font-size:10.5px; color:#e0f2fe;">Khusus Mapel PAI &amp; BP (Kelas 1–6) &rarr; Auto-Sync ke Kelas</div>
-            </div>
-            <span style="font-size:10.5px; font-weight:800; background:#34d399; color:#0f172a; padding:3px 10px; border-radius:999px;">Agama</span>
-          </button>
-
-          <button type="button" class="quick-demo-btn" onclick="fillDemoLogin('mapel_pjok')">
-            <div>
-              <div style="font-size:12.5px; font-weight:700;">5. Guru Mapel PJOK (Bpk. Budi Santoso, S.Pd.)</div>
-              <div style="font-size:10.5px; color:#e0f2fe;">Khusus Mapel PJOK (Kelas 1–6) &rarr; Auto-Sync ke Kelas</div>
-            </div>
-            <span style="font-size:10.5px; font-weight:800; background:#fb7185; color:#0f172a; padding:3px 10px; border-radius:999px;">PJOK</span>
-          </button>
-        </div>
+      <div style="margin-top:22px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:space-between; font-size:11px; color:#bae6fd;">
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span class="cloud-dot"></span> Server Terhubung</span>
+        <span>v2.5 • 2026</span>
       </div>
     </div>
 
     <div class="login-right">
-      <div>
-        <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(2,132,199,0.1); color:#0369a1; border:1px solid rgba(2,132,199,0.22); padding:4px 11px; border-radius:999px; font-size:11px; font-weight:800;">
-          <span>&#9679;</span> Autentikasi PTK &amp; Dapodik
-        </div>
-        <h2 style="font-size:23px; font-weight:800; color:#0f172a; margin-top:8px; letter-spacing:-0.02em;">Selamat Datang di SiNIlai</h2>
-        <p style="font-size:12.5px; color:#64748b; margin-top:2px;">Silakan pilih periode semester aktif dan masuk menggunakan Username / NIP PTK.</p>
+      <div style="margin-bottom:4px;">
+        <h2 style="font-size:22px; font-weight:800; color:#0f172a; letter-spacing:-0.02em;">Selamat Datang</h2>
+        <p style="font-size:12.5px; color:#64748b; margin-top:3px;">Silakan masuk untuk melanjutkan ke ruang kerja penilaian.</p>
       </div>
 
-      <div id="login-alert-box" style="display:none; background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; padding:10px 13px; border-radius:10px; font-size:12px; font-weight:700;"></div>
+      <div id="login-alert-box" style="display:none; background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; padding:10px 13px; border-radius:10px; font-size:12px; font-weight:700; text-align:center;"></div>
 
       <div class="grid-2" style="gap:10px;">
         <div>
@@ -1173,21 +1164,21 @@
       </div>
 
       <div>
-        <label class="form-label">Username / NIP PTK</label>
-        <input type="text" id="login-nip" class="ios-glass-input" value="operator.20516967" placeholder="Masukkan Username atau NIP">
+        <label class="form-label">Username</label>
+        <input type="text" id="login-nip" class="ios-glass-input" value="admin" placeholder="Masukkan Username">
       </div>
 
       <div>
         <label class="form-label">Kata Sandi</label>
-        <input type="password" id="login-pass" class="ios-glass-input" value="tamanharjo2026" placeholder="Masukkan Kata Sandi">
+        <input type="password" id="login-pass" class="ios-glass-input" value="admin" placeholder="Masukkan Kata Sandi">
       </div>
 
       <button type="button" id="btn-submit-login" class="btn btn-primary" style="width:100%; padding:13px; border-radius:13px; font-size:13.5px; font-weight:800; margin-top:4px; background:linear-gradient(135deg, #0284c7, #1d4ed8);" onclick="handleLoginSubmit()">
-        Masuk ke Ruang Kerja Penilaian &rarr;
+        Masuk ke Ruang Kerja &rarr;
       </button>
 
-      <div style="font-size:11px; color:#64748b; text-align:center; padding-top:4px;">
-        SD Negeri 1 Tamanharjo Singosari • NPSN: <strong>20516967</strong> • Terintegrasi e-Rapor
+      <div style="font-size:11px; color:#94a3b8; text-align:center; padding-top:4px;">
+        Default Login: <strong>admin</strong> / <strong>admin</strong>
       </div>
     </div>
   </div>
@@ -1605,6 +1596,63 @@
             </div>
           </div>
         </div>
+
+        <!-- CARD MANAJEMEN AKUN LOGIN (TAMBAH USER & GANTI PASSWORD) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">&#128272; Manajemen Akun Login (Tambah User &amp; Ubah Password)</h2>
+              <p style="font-size:12px; color:#64748b;">Tambahkan username &amp; password baru untuk guru, atau ubah password akun yang sudah terdaftar. Data tersimpan otomatis di perangkat.</p>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+            <div class="grid-4" style="gap:10px; align-items:end;">
+              <div>
+                <label class="form-label">Username / NIP</label>
+                <input type="text" id="acc-username" class="form-control" style="width:100%;" placeholder="misal: guru5">
+              </div>
+              <div>
+                <label class="form-label">Password</label>
+                <input type="text" id="acc-password" class="form-control" style="width:100%;" placeholder="Masukkan password">
+              </div>
+              <div>
+                <label class="form-label">Hak Akses (Role)</label>
+                <select id="acc-role" class="form-control" style="width:100%;">
+                  <option value="admin">Admin / Operator</option>
+                  <option value="guru1">Guru Kelas 1</option>
+                  <option value="guru2">Guru Kelas 2</option>
+                  <option value="guru3">Guru Kelas 3</option>
+                  <option value="guru4">Guru Kelas 4</option>
+                  <option value="guru5" selected>Guru Kelas 5</option>
+                  <option value="guru6">Guru Kelas 6</option>
+                  <option value="mapel_inggris">Guru Mapel B. Inggris</option>
+                  <option value="mapel_pai">Guru Mapel PAI &amp; BP</option>
+                  <option value="mapel_pjok">Guru Mapel PJOK</option>
+                  <option value="mapel_koding">Guru Mapel Koding &amp; AI</option>
+                </select>
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary" style="width:100%; height:36px;" onclick="saveUserAccount()">+ Simpan / Tambah Akun</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-wrapper">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th class="th-dark" style="width:42px; text-align:center;">No</th>
+                  <th class="th-dark">Username / NIP</th>
+                  <th class="th-dark">Password</th>
+                  <th class="th-dark">Hak Akses (Role)</th>
+                  <th class="th-dark" style="width:140px; text-align:center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="user-accounts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- ========================================================= -->
@@ -1987,7 +2035,7 @@
   function setSafeValue(id, value) {
     try {
       const el = $id(id);
-      if (el && 'value' in el) {
+      if (el && typeof el.value !== 'undefined') {
         el.value = value == null ? '' : String(value);
       }
     } catch (_) {}
@@ -1998,17 +2046,150 @@
       const box = $id('toast-box');
       if (!box) return;
       const item = document.createElement('div');
-      item.className = `toast-item ${type}`;
+      item.className = `toast-item ${type === 'success' ? 'success' : type === 'warn' ? 'warn' : ''}`;
       item.textContent = message == null ? '' : String(message);
       box.appendChild(item);
       setTimeout(() => {
-        if (item.parentNode === box) box.removeChild(item);
+        try { item.remove(); } catch (_) {}
       }, 3200);
     } catch (_) {}
   }
 
+  const SESSION_STORAGE_KEY = 'sinilai_session_state_v1';
+  const ACCOUNTS_STORAGE_KEY = 'sinilai_user_accounts_v1';
+  let currentTab = 'dashboard';
+
+  const defaultUserAccounts = [
+    { username: 'admin', password: 'admin', role: 'admin' },
+    { username: '198605142010011008', password: 'kelas5jaya', role: 'guru5' },
+    { username: '198908212014022003', password: 'kelas4hebat', role: 'guru4' },
+    { username: '199103122019032011', password: 'englishsd', role: 'mapel_inggris' },
+    { username: '198504102011011005', password: 'paisdn1', role: 'mapel_pai' },
+    { username: '198811042015031004', password: 'pjoksehat', role: 'mapel_pjok' },
+    { username: '199409192022031007', password: 'kodingai', role: 'mapel_koding' }
+  ];
+
+  let userAccounts = [];
+
+  function loadUserAccounts() {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          userAccounts = parsed;
+          return;
+        }
+      }
+    } catch (_) {}
+    userAccounts = defaultUserAccounts.map(a => ({ ...a }));
+  }
+
+  function persistUserAccounts() {
+    try {
+      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(userAccounts));
+    } catch (_) {}
+  }
+
+  function renderUserAccountsTable() {
+    const tbody = $id('user-accounts-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = userAccounts.map((acc, idx) => {
+      const roleLabel = (roleConfigs[acc.role] && roleConfigs[acc.role].roleLabel) || acc.role;
+      return `
+        <tr>
+          <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+          <td style="font-weight:700; font-family:monospace;">${acc.username}</td>
+          <td>
+            <input type="text" class="form-control" style="padding:4px 8px; font-size:12px; width:150px;" value="${acc.password}" onchange="updateUserAccountPassword(${idx}, this.value)">
+          </td>
+          <td><span class="badge badge-blue">${roleLabel}</span></td>
+          <td style="text-align:center;">
+            <button type="button" class="btn btn-rose" style="padding:4px 9px; font-size:11px; border-radius:7px;" onclick="deleteUserAccount(${idx})">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function saveUserAccount() {
+    const username = ($id('acc-username')?.value || '').trim();
+    const password = ($id('acc-password')?.value || '').trim();
+    const role = $id('acc-role')?.value || 'guru5';
+
+    if (!username || !password) {
+      showToast('Username dan password wajib diisi.', 'warn');
+      return;
+    }
+
+    const existingIdx = userAccounts.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
+    if (existingIdx >= 0) {
+      userAccounts[existingIdx].password = password;
+      userAccounts[existingIdx].role = role;
+      showToast(`Password & role untuk "${username}" berhasil diperbarui.`, 'success');
+    } else {
+      userAccounts.push({ username, password, role });
+      showToast(`Akun baru "${username}" berhasil ditambahkan.`, 'success');
+    }
+
+    persistUserAccounts();
+    setSafeValue('acc-username', '');
+    setSafeValue('acc-password', '');
+    renderUserAccountsTable();
+    addAuditLog(`Kelola akun user: ${username} (${role})`);
+  }
+
+  function updateUserAccountPassword(idx, newPass) {
+    const clean = String(newPass || '').trim();
+    if (!clean) {
+      showToast('Password tidak boleh kosong.', 'warn');
+      renderUserAccountsTable();
+      return;
+    }
+    if (userAccounts[idx]) {
+      userAccounts[idx].password = clean;
+      persistUserAccounts();
+      showToast(`Password untuk "${userAccounts[idx].username}" diperbarui.`, 'success');
+    }
+  }
+
+  function deleteUserAccount(idx) {
+    if (userAccounts.length <= 1) {
+      showToast('Minimal harus tersisa 1 akun login aktif.', 'warn');
+      return;
+    }
+    const removed = userAccounts.splice(idx, 1)[0];
+    persistUserAccounts();
+    renderUserAccountsTable();
+    showToast(`Akun "${removed.username}" dihapus.`, 'warn');
+  }
+
+  function saveSessionState(isLoggedIn = true) {
+    try {
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        isLoggedIn: !!isLoggedIn,
+        tab: currentTab,
+        ta: currentTA,
+        sem: currentSemester,
+        role: currentRole,
+        kelas: currentKelas,
+        mapel: currentMapel
+      }));
+    } catch (_) {}
+  }
+
+  function loadSessionState() {
+    try {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   function switchTab(tabName) {
     try {
+      currentTab = tabName || 'dashboard';
       document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
       const target = $id(`tab-${tabName}`);
       if (target) target.classList.add('active');
@@ -2033,6 +2214,11 @@
 
       const sidebar = $id('sidebar');
       if (sidebar && window.innerWidth <= 768) sidebar.classList.remove('open');
+
+      const saved = loadSessionState();
+      if (saved && saved.isLoggedIn) {
+        saveSessionState(true);
+      }
     } catch (_) {}
   }
 
@@ -2341,15 +2527,29 @@
 
   function handleLoginSubmit() {
     const alertBox = $id('login-alert-box');
-    const nip = ($id('login-nip')?.value || 'operator.20516967').trim();
-    const pass = ($id('login-pass')?.value || 'tamanharjo2026').trim();
+    const nip = ($id('login-nip')?.value || '').trim();
+    const pass = ($id('login-pass')?.value || '').trim();
     const ta = $id('login-ta-select')?.value || currentTA;
     const sem = $id('login-sem-select')?.value || currentSemester;
 
     if (!nip || !pass) {
       if (alertBox) {
         alertBox.style.display = 'block';
-        alertBox.textContent = 'Harap isi Username / NIP dan Kata Sandi.';
+        alertBox.textContent = 'Harap isi Username dan Kata Sandi.';
+      }
+      return;
+    }
+
+    const matched = userAccounts.find(
+      a => a.username.toLowerCase() === nip.toLowerCase() && a.password === pass
+    );
+
+    if (matched) {
+      currentRole = roleConfigs[matched.role] ? matched.role : 'admin';
+    } else {
+      if (alertBox) {
+        alertBox.style.display = 'block';
+        alertBox.textContent = 'Username atau Kata Sandi salah.';
       }
       return;
     }
@@ -2358,21 +2558,16 @@
     currentTA = ta;
     currentSemester = sem;
 
-    if (nip.includes('19860514')) currentRole = 'guru5';
-    else if (nip.includes('19890821')) currentRole = 'guru4';
-    else if (nip.includes('19910312')) currentRole = 'mapel_inggris';
-    else if (nip.includes('19850410')) currentRole = 'mapel_pai';
-    else if (nip.includes('19881104')) currentRole = 'mapel_pjok';
-    else if (nip.includes('19940919')) currentRole = 'mapel_koding';
-
     const gate = $id('login-gate');
     if (gate) gate.classList.remove('open');
 
-    const roleName = roleConfigs[currentRole]?.name || 'Pengguna';
+    const roleName = roleConfigs[currentRole]?.name || 'Admin';
     addAuditLog(`Masuk sistem: ${roleName} (${ta} ${sem})`);
     startSecuritySessionTimer();
     setActiveRole(currentRole);
-    showToast(`Terhubung dengan Cloud Server. Data Anda berada di server. Selamat datang, ${roleName}!`, 'success');
+    switchTab('dashboard');
+    saveSessionState(true);
+    showToast(`Terhubung dengan Cloud Server. Selamat datang, ${roleName}!`, 'success');
   }
 
   function startSecuritySessionTimer() {
@@ -2390,6 +2585,7 @@
   function lockSessionNow() {
     const gate = $id('login-gate');
     if (gate) gate.classList.add('open');
+    saveSessionState(false);
     addAuditLog('Buka dialog ganti akun PTK');
   }
 
@@ -2483,6 +2679,8 @@
     initPeriodData(currentTA, currentSemester, currentTA === '2025/2026');
     syncSelectorsAndProfile();
     renderAll();
+    const saved = loadSessionState();
+    if (saved && saved.isLoggedIn) saveSessionState(true);
     showToast(`Periode aktif: TA ${currentTA} Semester ${currentSemester}`, 'info');
   }
 
@@ -2525,6 +2723,8 @@
     if (!allowedMapels.includes(currentMapel)) currentMapel = allowedMapels[0] || 'PAI';
     syncSelectorsAndProfile();
     renderAll();
+    const saved = loadSessionState();
+    if (saved && saved.isLoggedIn) saveSessionState(true);
   }
 
   function setActiveKelas(kelasVal) {
@@ -2541,6 +2741,21 @@
     if (!allowedMapels.includes(currentMapel)) currentMapel = allowedMapels[0] || 'PAI';
     syncSelectorsAndProfile();
     renderAll();
+    const saved = loadSessionState();
+    if (saved && saved.isLoggedIn) saveSessionState(true);
+  }
+
+  function changeMapel(mKey) {
+    const allowedMapels = getAllowedMapelsForRoleAndClass(currentRole, currentKelas);
+    if (!allowedMapels.includes(mKey)) {
+      showToast('Mata pelajaran tidak tersedia untuk kelas atau peran aktif ini.', 'warn');
+      return;
+    }
+    currentMapel = mKey;
+    syncSelectorsAndProfile();
+    renderAll();
+    const saved = loadSessionState();
+    if (saved && saved.isLoggedIn) saveSessionState(true);
   }
 
   function changeMapel(mKey) {
@@ -3613,6 +3828,7 @@
     try { renderBankAndActiveTP(); } catch (e) { console.warn(e); }
     try { renderSpreadsheet(); } catch (e) { console.warn(e); }
     try { renderLeger(); } catch (e) { console.warn(e); }
+    try { renderUserAccountsTable(); } catch (e) { console.warn(e); }
   }
 
   // =========================================================
@@ -3713,13 +3929,31 @@
   }
 
   function bootstrapApp() {
+    loadUserAccounts();
     initPeriodData('2026/2027', 'Ganjil', false);
     initPeriodData('2025/2026', 'Ganjil', true);
-    syncSelectorsAndProfile();
-    renderAll();
-    setTimeout(() => {
-      showToast('Terhubung dengan Cloud Server • Data Anda berada aman di server.', 'success');
-    }, 600);
+
+    const saved = loadSessionState();
+    const gate = $id('login-gate');
+
+    if (saved && saved.isLoggedIn) {
+      if (saved.ta) currentTA = saved.ta;
+      if (saved.sem) currentSemester = saved.sem;
+      if (saved.role && roleConfigs[saved.role]) currentRole = saved.role;
+      if (saved.kelas) currentKelas = String(saved.kelas);
+      if (saved.mapel && mapelLabels[saved.mapel]) currentMapel = saved.mapel;
+      initPeriodData(currentTA, currentSemester, currentTA === '2025/2026');
+      if (gate) gate.classList.remove('open');
+      startSecuritySessionTimer();
+      syncSelectorsAndProfile();
+      switchTab(saved.tab || 'dashboard');
+      renderAll();
+    } else {
+      switchTab('dashboard');
+      if (gate) gate.classList.add('open');
+      syncSelectorsAndProfile();
+      renderAll();
+    }
   }
 
   if (document.readyState === 'loading') {
