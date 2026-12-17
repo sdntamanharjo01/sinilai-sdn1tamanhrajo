@@ -1657,63 +1657,27 @@
             </table>
           </div>
         </div>
-      </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 3: TEMPLATE IDENTITAS SISWA ALA EXCEL                 -->
-      <!-- ========================================================= -->
-      <section id="tab-impor" class="tab-pane">
-        <div class="card">
+        <!-- CARD PENGATURAN NAMA GURU & WALI KELAS -->
+        <div class="card" style="border-top:4px solid #059669;">
           <div class="card-header">
             <div>
-              <h2 id="excel-sheet-heading" class="card-title">Template Identitas Siswa Ala Excel — Kelas 5</h2>
-              <p style="font-size:12px; color:#64748b;">Salin tabel ini ke Microsoft Excel, unduh format .XLS, atau tempelkan (Paste) baris data siswa dari Excel secara massal.</p>
+              <h2 class="card-title">&#128104;&#8205;&#127979; Pengaturan Nama Guru &amp; Wali Kelas</h2>
+              <p style="font-size:12px; color:#64748b;">Ubah nama default guru/operator di sini. Nama akan otomatis berubah pada sidebar, kartu peran, dan tanda tangan Leger/Rapor.</p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-emerald" onclick="copyExcelTemplate()">Salin Tabel untuk Excel (Copy)</button>
-              <button class="btn btn-primary" onclick="downloadExcelXls()">Unduh Template Excel (.XLS)</button>
-              <button class="btn btn-outline" onclick="addBlankStudentRow()">+ Tambah Baris Siswa</button>
-            </div>
-          </div>
-
-          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:13px 15px; margin-bottom:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:7px;">
-              <span style="font-size:12px; font-weight:800; color:#14532d;">Tempel Langsung dari Microsoft Excel (Ctrl+C di Excel &rarr; Ctrl+V di sini):</span>
-              <span style="font-size:11px; color:#166534;">Kolom: NISN | NIPD | Nama Lengkap | L/P | Tempat, Tgl Lahir | Nama Wali</span>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <textarea id="excel-paste-box" rows="2" class="form-control" style="flex:1; min-width:260px; font-family:monospace; font-size:12px;" placeholder="Tempel baris dari Excel di sini lalu klik 'Terapkan ke Kelas Ini'..."></textarea>
-              <button class="btn btn-emerald" onclick="applyExcelPaste()">Terapkan ke Kelas Ini</button>
-            </div>
+            <span class="badge badge-green">Tersinkronisasi ke Cloud</span>
           </div>
 
           <div class="sheet-wrapper">
             <table class="sheet-table">
               <thead>
                 <tr>
-                  <th class="th-excel-sub" style="width:36px;">#</th>
-                  <th class="th-excel-sub">A (NISN)</th>
-                  <th class="th-excel-sub">B (NIPD)</th>
-                  <th class="th-excel-sub">C (NAMA LENGKAP PESERTA DIDIK)</th>
-                  <th class="th-excel-sub">D (L/P)</th>
-                  <th class="th-excel-sub">E (ROMBEL)</th>
-                  <th class="th-excel-sub">F (TEMPAT, TANGGAL LAHIR)</th>
-                  <th class="th-excel-sub">G (NAMA ORANG TUA / WALI)</th>
-                  <th class="th-excel-sub" style="width:65px;">AKSI</th>
-                </tr>
-                <tr>
-                  <th class="th-excel" style="text-align:center;">No</th>
-                  <th class="th-excel" style="width:115px;">NISN</th>
-                  <th class="th-excel" style="width:90px;">NIPD</th>
-                  <th class="th-excel" style="min-width:200px;">Nama Lengkap Siswa</th>
-                  <th class="th-excel" style="width:60px; text-align:center;">L/P</th>
-                  <th class="th-excel" style="width:85px; text-align:center;">Kelas</th>
-                  <th class="th-excel" style="min-width:175px;">Tempat, Tanggal Lahir</th>
-                  <th class="th-excel" style="min-width:165px;">Nama Orang Tua / Wali</th>
-                  <th class="th-excel" style="text-align:center;">Hapus</th>
+                  <th class="th-dark" style="width:46px; text-align:center;">No</th>
+                  <th class="th-dark" style="min-width:190px;">Peran / Jabatan</th>
+                  <th class="th-dark" style="min-width:260px;">Nama Lengkap Guru / Operator (Edit Langsung)</th>
                 </tr>
               </thead>
-              <tbody id="excel-student-tbody"></tbody>
+              <tbody id="teacher-names-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -2061,6 +2025,7 @@
 
   const SESSION_STORAGE_KEY = 'sinilai_session_state_v1';
   const ACCOUNTS_STORAGE_KEY = 'sinilai_user_accounts_v1';
+  const ROLE_NAMES_STORAGE_KEY = 'sinilai_role_names_v1';
   let currentTab = 'dashboard';
 
   const defaultUserAccounts = [
@@ -2089,22 +2054,77 @@
     } catch (_) {}
   }
 
-  function renderUserAccountsTable() {
-    const tbody = $id('user-accounts-tbody');
+  function loadRoleNames() {
+    try {
+      const raw = localStorage.getItem(ROLE_NAMES_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(rKey => {
+            if (roleConfigs[rKey] && typeof parsed[rKey] === 'string' && parsed[rKey].trim()) {
+              roleConfigs[rKey].name = parsed[rKey].trim();
+              const gMatch = rKey.match(/^guru(\d+)$/);
+              if (gMatch && kelasMeta[gMatch[1]]) {
+                kelasMeta[gMatch[1]].wali = parsed[rKey].trim();
+              }
+            }
+          });
+        }
+      }
+    } catch (_) {}
+  }
+
+  function persistRoleNames() {
+    try {
+      const map = {};
+      Object.keys(roleConfigs).forEach(rKey => {
+        map[rKey] = roleConfigs[rKey].name;
+      });
+      localStorage.setItem(ROLE_NAMES_STORAGE_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function getRoleNamesMap() {
+    const map = {};
+    Object.keys(roleConfigs).forEach(rKey => {
+      map[rKey] = roleConfigs[rKey].name;
+    });
+    return map;
+  }
+
+  function updateTeacherName(roleKey, newName) {
+    const clean = String(newName || '').trim();
+    if (!clean) {
+      showToast('Nama guru tidak boleh kosong.', 'warn');
+      renderTeacherNamesTable();
+      return;
+    }
+    if (roleConfigs[roleKey]) {
+      roleConfigs[roleKey].name = clean;
+      const gMatch = roleKey.match(/^guru(\d+)$/);
+      if (gMatch && kelasMeta[gMatch[1]]) {
+        kelasMeta[gMatch[1]].wali = clean;
+      }
+      persistRoleNames();
+      syncSelectorsAndProfile();
+      renderDashboard();
+      renderLeger();
+      showToast(`Nama untuk "${roleConfigs[roleKey].roleLabel}" berhasil diubah menjadi ${clean}.`, 'success');
+    }
+  }
+
+  function renderTeacherNamesTable() {
+    const tbody = $id('teacher-names-tbody');
     if (!tbody) return;
-    setSafeText('acc-count-badge', `${userAccounts.length} Akun Aktif`);
-    tbody.innerHTML = userAccounts.map((acc, idx) => {
-      const roleLabel = (roleConfigs[acc.role] && roleConfigs[acc.role].roleLabel) || acc.role;
+    const keys = Object.keys(roleConfigs);
+    tbody.innerHTML = keys.map((rKey, idx) => {
+      const cfg = roleConfigs[rKey];
       return `
         <tr>
           <td style="text-align:center; font-weight:700; color:#475569;">${idx + 1}</td>
-          <td style="font-weight:700; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#0f172a;">${acc.username}</td>
+          <td style="font-weight:700; color:#0f172a;">${cfg.roleLabel}</td>
           <td>
-            <input type="text" class="form-control" style="padding:5px 10px; font-size:12px; width:100%; max-width:180px;" value="${acc.password}" onchange="updateUserAccountPassword(${idx}, this.value)">
-          </td>
-          <td><span class="badge badge-blue">${roleLabel}</span></td>
-          <td style="text-align:center;">
-            <button type="button" class="btn btn-rose" style="padding:5px 11px; font-size:11px; border-radius:8px;" onclick="deleteUserAccount(${idx})">Hapus</button>
+            <input type="text" class="form-control" style="width:100%; padding:6px 10px; font-size:12.5px; font-weight:600;" value="${cfg.name.replace(/"/g, '&quot;')}" onchange="updateTeacherName('${rKey}', this.value)">
           </td>
         </tr>
       `;
@@ -2554,6 +2574,8 @@
     }
 
     if (alertBox) alertBox.style.display = 'none';
+    setSafeValue('login-nip', '');
+    setSafeValue('login-pass', '');
     currentTA = ta;
     currentSemester = sem;
 
@@ -2584,8 +2606,12 @@
   function lockSessionNow() {
     const gate = $id('login-gate');
     if (gate) gate.classList.add('open');
+    const alertBox = $id('login-alert-box');
+    if (alertBox) alertBox.style.display = 'none';
+    setSafeValue('login-nip', '');
+    setSafeValue('login-pass', '');
     saveSessionState(false);
-    addAuditLog('Buka dialog ganti akun PTK');
+    addAuditLog('Keluar / kunci sesi PTK');
   }
 
   const bankReferensiTP = {
@@ -3828,6 +3854,7 @@
     try { renderSpreadsheet(); } catch (e) { console.warn(e); }
     try { renderLeger(); } catch (e) { console.warn(e); }
     try { renderUserAccountsTable(); } catch (e) { console.warn(e); }
+    try { renderTeacherNamesTable(); } catch (e) { console.warn(e); }
   }
 
   // =========================================================
@@ -3929,6 +3956,7 @@
 
   function bootstrapApp() {
     loadUserAccounts();
+    loadRoleNames();
     initPeriodData('2026/2027', 'Ganjil', false);
     initPeriodData('2025/2026', 'Ganjil', true);
 
@@ -4005,7 +4033,8 @@
           updatedAt: new Date().toISOString(),
           periodStoreJSON: JSON.stringify(periodStore),
           auditLogsJSON: JSON.stringify(auditLogs.slice(0, 50)),
-          userAccountsJSON: JSON.stringify(userAccounts)
+          userAccountsJSON: JSON.stringify(userAccounts),
+          roleNamesJSON: JSON.stringify(getRoleNamesMap())
         };
         await setDoc(doc(db, CLOUD_DOC_PATH, "master_db"), payload);
         updateCloudStatusText('Tersimpan di Cloud: ' + new Date().toLocaleTimeString('id-ID'));
@@ -4047,6 +4076,21 @@
                   userAccounts.length = 0;
                   remoteAccounts.forEach(acc => userAccounts.push(acc));
                   persistUserAccounts();
+                }
+              }
+              if (data.roleNamesJSON) {
+                const remoteNames = JSON.parse(data.roleNamesJSON);
+                if (remoteNames && typeof remoteNames === 'object') {
+                  Object.keys(remoteNames).forEach(rKey => {
+                    if (roleConfigs[rKey] && typeof remoteNames[rKey] === 'string' && remoteNames[rKey].trim()) {
+                      roleConfigs[rKey].name = remoteNames[rKey].trim();
+                      const gMatch = rKey.match(/^guru(\d+)$/);
+                      if (gMatch && kelasMeta[gMatch[1]]) {
+                        kelasMeta[gMatch[1]].wali = remoteNames[rKey].trim();
+                      }
+                    }
+                  });
+                  persistRoleNames();
                 }
               }
               syncSelectorsAndProfile();
@@ -4097,7 +4141,8 @@
       'handleRestoreDatabaseFile',
       'saveUserAccount',
       'updateUserAccountPassword',
-      'deleteUserAccount'
+      'deleteUserAccount',
+      'updateTeacherName'
     ].forEach(wrapSave);
 
   } catch (initErr) {
