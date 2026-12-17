@@ -1165,12 +1165,12 @@
 
       <div>
         <label class="form-label">Username</label>
-        <input type="text" id="login-nip" class="ios-glass-input" value="admin" placeholder="Masukkan Username">
+        <input type="text" id="login-nip" class="ios-glass-input" value="" placeholder="Masukkan Username" autocomplete="off">
       </div>
 
       <div>
         <label class="form-label">Kata Sandi</label>
-        <input type="password" id="login-pass" class="ios-glass-input" value="admin" placeholder="Masukkan Kata Sandi">
+        <input type="password" id="login-pass" class="ios-glass-input" value="" placeholder="Masukkan Kata Sandi" autocomplete="off">
       </div>
 
       <button type="button" id="btn-submit-login" class="btn btn-primary" style="width:100%; padding:13px; border-radius:13px; font-size:13.5px; font-weight:800; margin-top:4px; background:linear-gradient(135deg, #0284c7, #1d4ed8);" onclick="handleLoginSubmit()">
@@ -1178,7 +1178,7 @@
       </button>
 
       <div style="font-size:11px; color:#94a3b8; text-align:center; padding-top:4px;">
-        Default Login: <strong>admin</strong> / <strong>admin</strong>
+        Gunakan akun PTK resmi SD Negeri 1 Tamanharjo
       </div>
     </div>
   </div>
@@ -1598,27 +1598,31 @@
         </div>
 
         <!-- CARD MANAJEMEN AKUN LOGIN (TAMBAH USER & GANTI PASSWORD) -->
-        <div class="card">
+        <div class="card" style="border-top:4px solid #2563eb;">
           <div class="card-header">
             <div>
               <h2 class="card-title">&#128272; Manajemen Akun Login (Tambah User &amp; Ubah Password)</h2>
-              <p style="font-size:12px; color:#64748b;">Tambahkan username &amp; password baru untuk guru, atau ubah password akun yang sudah terdaftar. Data tersimpan otomatis di perangkat.</p>
+              <p style="font-size:12px; color:#64748b;">Kelola kredensial login untuk Operator, Guru Kelas, dan Guru Mapel. Semua perubahan tersimpan otomatis di perangkat.</p>
             </div>
+            <span class="badge badge-blue" id="acc-count-badge">1 Akun Aktif</span>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px 16px; margin-bottom:16px;">
-            <div class="grid-4" style="gap:10px; align-items:end;">
+          <div style="background:linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border:1px solid #bfdbfe; border-radius:14px; padding:18px; margin-bottom:18px;">
+            <div style="font-size:12px; font-weight:800; color:#1e3a8a; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+              <span>&#10010; Formulir Tambah / Perbarui Akun Pengguna</span>
+            </div>
+            <div class="grid-4" style="gap:12px; align-items:end;">
               <div>
                 <label class="form-label">Username / NIP</label>
-                <input type="text" id="acc-username" class="form-control" style="width:100%;" placeholder="misal: guru5">
+                <input type="text" id="acc-username" class="form-control" style="width:100%; height:38px;" placeholder="Contoh: guru5 / NIP" autocomplete="off">
               </div>
               <div>
                 <label class="form-label">Password</label>
-                <input type="text" id="acc-password" class="form-control" style="width:100%;" placeholder="Masukkan password">
+                <input type="text" id="acc-password" class="form-control" style="width:100%; height:38px;" placeholder="Buat password kuat" autocomplete="off">
               </div>
               <div>
                 <label class="form-label">Hak Akses (Role)</label>
-                <select id="acc-role" class="form-control" style="width:100%;">
+                <select id="acc-role" class="form-control" style="width:100%; height:38px;">
                   <option value="admin">Admin / Operator</option>
                   <option value="guru1">Guru Kelas 1</option>
                   <option value="guru2">Guru Kelas 2</option>
@@ -1633,7 +1637,7 @@
                 </select>
               </div>
               <div>
-                <button type="button" class="btn btn-primary" style="width:100%; height:36px;" onclick="saveUserAccount()">+ Simpan / Tambah Akun</button>
+                <button type="button" class="btn btn-primary" style="width:100%; height:38px; border-radius:10px; font-weight:800;" onclick="saveUserAccount()">+ Simpan Akun</button>
               </div>
             </div>
           </div>
@@ -1642,11 +1646,11 @@
             <table class="sheet-table">
               <thead>
                 <tr>
-                  <th class="th-dark" style="width:42px; text-align:center;">No</th>
-                  <th class="th-dark">Username / NIP</th>
-                  <th class="th-dark">Password</th>
-                  <th class="th-dark">Hak Akses (Role)</th>
-                  <th class="th-dark" style="width:140px; text-align:center;">Aksi</th>
+                  <th class="th-dark" style="width:46px; text-align:center;">No</th>
+                  <th class="th-dark" style="min-width:160px;">Username / NIP</th>
+                  <th class="th-dark" style="min-width:170px;">Password (Edit Langsung)</th>
+                  <th class="th-dark" style="min-width:180px;">Hak Akses (Role)</th>
+                  <th class="th-dark" style="width:110px; text-align:center;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="user-accounts-tbody"></tbody>
@@ -2060,13 +2064,7 @@
   let currentTab = 'dashboard';
 
   const defaultUserAccounts = [
-    { username: 'admin', password: 'admin', role: 'admin' },
-    { username: '198605142010011008', password: 'kelas5jaya', role: 'guru5' },
-    { username: '198908212014022003', password: 'kelas4hebat', role: 'guru4' },
-    { username: '199103122019032011', password: 'englishsd', role: 'mapel_inggris' },
-    { username: '198504102011011005', password: 'paisdn1', role: 'mapel_pai' },
-    { username: '198811042015031004', password: 'pjoksehat', role: 'mapel_pjok' },
-    { username: '199409192022031007', password: 'kodingai', role: 'mapel_koding' }
+    { username: 'admin', password: 'admin', role: 'admin' }
   ];
 
   let userAccounts = [];
@@ -2094,18 +2092,19 @@
   function renderUserAccountsTable() {
     const tbody = $id('user-accounts-tbody');
     if (!tbody) return;
+    setSafeText('acc-count-badge', `${userAccounts.length} Akun Aktif`);
     tbody.innerHTML = userAccounts.map((acc, idx) => {
       const roleLabel = (roleConfigs[acc.role] && roleConfigs[acc.role].roleLabel) || acc.role;
       return `
         <tr>
-          <td style="text-align:center; font-weight:700;">${idx + 1}</td>
-          <td style="font-weight:700; font-family:monospace;">${acc.username}</td>
+          <td style="text-align:center; font-weight:700; color:#475569;">${idx + 1}</td>
+          <td style="font-weight:700; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#0f172a;">${acc.username}</td>
           <td>
-            <input type="text" class="form-control" style="padding:4px 8px; font-size:12px; width:150px;" value="${acc.password}" onchange="updateUserAccountPassword(${idx}, this.value)">
+            <input type="text" class="form-control" style="padding:5px 10px; font-size:12px; width:100%; max-width:180px;" value="${acc.password}" onchange="updateUserAccountPassword(${idx}, this.value)">
           </td>
           <td><span class="badge badge-blue">${roleLabel}</span></td>
           <td style="text-align:center;">
-            <button type="button" class="btn btn-rose" style="padding:4px 9px; font-size:11px; border-radius:7px;" onclick="deleteUserAccount(${idx})">Hapus</button>
+            <button type="button" class="btn btn-rose" style="padding:5px 11px; font-size:11px; border-radius:8px;" onclick="deleteUserAccount(${idx})">Hapus</button>
           </td>
         </tr>
       `;
