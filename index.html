@@ -3728,5 +3728,137 @@
     bootstrapApp();
   }
 </script>
+
+<!-- ===================================================================== -->
+<!-- INTEGRASI REAL-TIME CLOUD FIREBASE FIRESTORE                          -->
+<!-- ===================================================================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  // Konfigurasi Firebase Resmi SD Negeri 1 Tamanharjo
+  const firebaseConfig = {
+    apiKey: "AIzaSyAOh0-PY3ABSbzCC1LItK6axgN1_3YIUZw",
+    authDomain: "sinilai-sdn1tamanharjo.firebaseapp.com",
+    projectId: "sinilai-sdn1tamanharjo",
+    storageBucket: "sinilai-sdn1tamanharjo.firebasestorage.app",
+    messagingSenderId: "975575097972",
+    appId: "1:975575097972:web:ac3afa51d4fa7ed0982721",
+    measurementId: "G-7HHH05E12J"
+  };
+
+  let db = null;
+  let isApplyingRemote = false;
+  let saveTimeout = null;
+  const CLOUD_DOC_PATH = "artifacts/sinilai-sdn1tamanharjo/public/data/database";
+
+  function updateCloudStatusText(msg) {
+    try {
+      const el = document.getElementById('cloud-last-sync');
+      if (el) el.textContent = msg;
+    } catch (_) {}
+  }
+
+  // Simpan seluruh database ke Cloud Firestore (dengan jeda 1 detik agar hemat kuota)
+  window.scheduleCloudSave = function() {
+    if (!db || isApplyingRemote) return;
+    updateCloudStatusText('Menyimpan ke Cloud...');
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(async () => {
+      try {
+        const payload = {
+          app: 'SiNIlai Pro — SD Negeri 1 Tamanharjo',
+          npsn: '20516967',
+          updatedAt: new Date().toISOString(),
+          periodStoreJSON: JSON.stringify(periodStore),
+          auditLogsJSON: JSON.stringify(auditLogs.slice(0, 50))
+        };
+        await setDoc(doc(db, CLOUD_DOC_PATH, "master_db"), payload);
+        updateCloudStatusText('Tersimpan di Cloud: ' + new Date().toLocaleTimeString('id-ID'));
+      } catch (err) {
+        console.warn("Firebase save error:", err);
+        updateCloudStatusText('Menunggu izin Firestore...');
+      }
+    }, 1000);
+  };
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+
+    // Dengarkan perubahan data secara real-time dari server Firebase
+    onSnapshot(
+      doc(db, CLOUD_DOC_PATH, "master_db"),
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data && data.periodStoreJSON) {
+            isApplyingRemote = true;
+            try {
+              const remoteStore = JSON.parse(data.periodStoreJSON);
+              if (remoteStore && typeof remoteStore === 'object') {
+                Object.keys(periodStore).forEach(k => delete periodStore[k]);
+                Object.assign(periodStore, remoteStore);
+              }
+              if (data.auditLogsJSON) {
+                const remoteLogs = JSON.parse(data.auditLogsJSON);
+                if (Array.isArray(remoteLogs)) {
+                  auditLogs.length = 0;
+                  remoteLogs.forEach(item => auditLogs.push(item));
+                }
+              }
+              syncSelectorsAndProfile();
+              renderAll();
+              updateCloudStatusText('Sinkron Real-Time: ' + new Date().toLocaleTimeString('id-ID'));
+            } catch (parseErr) {
+              console.warn("Gagal membaca data cloud:", parseErr);
+            } finally {
+              isApplyingRemote = false;
+            }
+          }
+        } else {
+          // Jika database cloud masih kosong, unggah data awal secara otomatis
+          window.scheduleCloudSave();
+        }
+      },
+      (err) => {
+        console.warn("Firebase listener error:", err);
+        updateCloudStatusText('Mode Lokal (Cek Rules Firestore)');
+      }
+    );
+
+    // Hubungkan otomatis ke fungsi-fungsi yang mengubah data
+    const wrapSave = (fnName) => {
+      const orig = window[fnName];
+      if (typeof orig === 'function') {
+        window[fnName] = function(...args) {
+          const res = orig.apply(this, args);
+          window.scheduleCloudSave();
+          return res;
+        };
+      }
+    };
+
+    [
+      'updateScoreCell',
+      'updateNhCell',
+      'updateStudentField',
+      'addBlankStudentRow',
+      'removeStudentRow',
+      'applyExcelPaste',
+      'saveCustomTp',
+      'useReferenceTP',
+      'removeActiveTP',
+      'copyTPFromPreviousSemester',
+      'toggleSemesterLock',
+      'addAutoRombel',
+      'handleRestoreDatabaseFile'
+    ].forEach(wrapSave);
+
+  } catch (initErr) {
+    console.warn("Gagal inisialisasi Firebase:", initErr);
+    updateCloudStatusText('Firebase belum siap');
+  }
+</script>
 </body>
 </html>
