@@ -4004,7 +4004,8 @@
           npsn: '20516967',
           updatedAt: new Date().toISOString(),
           periodStoreJSON: JSON.stringify(periodStore),
-          auditLogsJSON: JSON.stringify(auditLogs.slice(0, 50))
+          auditLogsJSON: JSON.stringify(auditLogs.slice(0, 50)),
+          userAccountsJSON: JSON.stringify(userAccounts)
         };
         await setDoc(doc(db, CLOUD_DOC_PATH, "master_db"), payload);
         updateCloudStatusText('Tersimpan di Cloud: ' + new Date().toLocaleTimeString('id-ID'));
@@ -4038,6 +4039,14 @@
                 if (Array.isArray(remoteLogs)) {
                   auditLogs.length = 0;
                   remoteLogs.forEach(item => auditLogs.push(item));
+                }
+              }
+              if (data.userAccountsJSON) {
+                const remoteAccounts = JSON.parse(data.userAccountsJSON);
+                if (Array.isArray(remoteAccounts) && remoteAccounts.length > 0) {
+                  userAccounts.length = 0;
+                  remoteAccounts.forEach(acc => userAccounts.push(acc));
+                  persistUserAccounts();
                 }
               }
               syncSelectorsAndProfile();
@@ -4085,7 +4094,10 @@
       'copyTPFromPreviousSemester',
       'toggleSemesterLock',
       'addAutoRombel',
-      'handleRestoreDatabaseFile'
+      'handleRestoreDatabaseFile',
+      'saveUserAccount',
+      'updateUserAccountPassword',
+      'deleteUserAccount'
     ].forEach(wrapSave);
 
   } catch (initErr) {
