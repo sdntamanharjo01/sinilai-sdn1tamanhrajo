@@ -47,15 +47,11 @@
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   }
 
-  /* Custom Scrollbar Halus */
   ::-webkit-scrollbar { width: 7px; height: 7px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
   ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-  /* =========================================================
-     GERBANG LOGIN iOS GLASSMORPHISM + IDENTITAS DAPODIK
-     ========================================================= */
   .login-gate {
     display: none;
   }
@@ -205,9 +201,6 @@
     box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
   }
 
-  /* =========================================================
-     APP SHELL & SIDEBAR ELEGAN
-     ========================================================= */
   .app-shell {
     display: flex;
     flex-direction: row;
@@ -395,9 +388,6 @@
     flex-shrink: 0;
   }
 
-  /* =========================================================
-     TOPBAR GLASSMORPHISM & PERIOD SELECTOR
-     ========================================================= */
   .main-wrapper {
     flex: 1;
     display: flex;
@@ -585,9 +575,6 @@
     z-index: 1;
   }
 
-  /* =========================================================
-     DAPODIK COLORFUL KPI CARDS (DASHBOARD ATAS)
-     ========================================================= */
   .dapodik-kpi-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -671,9 +658,6 @@
     z-index: 2;
   }
 
-  /* =========================================================
-     CARDS, GRIDS, BUTTONS & FORMS
-     ========================================================= */
   .card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -822,9 +806,6 @@
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
   }
 
-  /* =========================================================
-     SPREADSHEET BERWARNA-WARNI & TABEL EXCEL
-     ========================================================= */
   .sheet-wrapper {
     overflow-x: auto;
     border: 1px solid #cbd5e1;
@@ -1178,7 +1159,7 @@
       </button>
 
       <div style="font-size:11px; color:#94a3b8; text-align:center; padding-top:4px;">
-        Gunakan akun PTK resmi SD Negeri 1 Tamanharjo
+        Gunakan akun PTK resmi SD Negeri 1 Tamanharjo (default: <strong>admin</strong> / <strong>admin</strong>)
       </div>
     </div>
   </div>
@@ -1188,7 +1169,6 @@
 <!-- APLIKASI UTAMA SINILAI PRO                                            -->
 <!-- ===================================================================== -->
 <div class="app-shell">
-  <!-- SIDEBAR NAVIGASI -->
   <aside id="sidebar" class="sidebar">
     <div class="brand-box">
       <div class="brand-logo">
@@ -1245,6 +1225,13 @@
         <span>Leger &amp; Cetak Rapor</span>
       </button>
 
+      <button class="nav-item" data-tab="kokurikuler" onclick="switchTab('kokurikuler')">
+        <span class="nav-icon-wrap ic-purple">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+        </span>
+        <span>Kokurikuler &amp; Catatan</span>
+      </button>
+
       <div id="nav-admin-divider" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
         <div class="nav-section-label" style="display:flex; align-items:center; justify-content:space-between;">
           <span>Administrasi &amp; User</span>
@@ -1286,7 +1273,6 @@
     </div>
   </aside>
 
-  <!-- AREA KONTEN UTAMA -->
   <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-left">
@@ -1353,9 +1339,7 @@
 
     <main class="content-container">
 
-      <!-- ========================================================= -->
-      <!-- TAB 1: DASHBOARD DAPODIK BERWARNA-WARNI                   -->
-      <!-- ========================================================= -->
+      <!-- TAB 1: DASHBOARD DAPODIK -->
       <section id="tab-dashboard" class="tab-pane active">
         <div class="card" style="background:linear-gradient(125deg, #ffffff 0%, #eff6ff 58%, #ecfdf5 100%); border-left:5px solid #0284c7; padding:18px 22px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
@@ -1501,9 +1485,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 2: PERAN GURU & PEMISAHAN KELAS                       -->
-      <!-- ========================================================= -->
+      <!-- TAB 2: PERAN GURU & HAK AKSES -->
       <section id="tab-peran" class="tab-pane">
         <div class="card">
           <div class="card-header">
@@ -1597,7 +1579,6 @@
           </div>
         </div>
 
-        <!-- CARD MANAJEMEN AKUN LOGIN (TAMBAH USER & GANTI PASSWORD) -->
         <div class="card" style="border-top:4px solid #2563eb;">
           <div class="card-header">
             <div>
@@ -1658,7 +1639,6 @@
           </div>
         </div>
 
-        <!-- CARD PENGATURAN NAMA GURU & WALI KELAS -->
         <div class="card" style="border-top:4px solid #059669;">
           <div class="card-header">
             <div>
@@ -1683,9 +1663,51 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 4: BANK REFERENSI TP & ATP SD                         -->
-      <!-- ========================================================= -->
+      <!-- TAB 3: MASTER EXCEL SISWA -->
+      <section id="tab-impor" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="excel-sheet-heading" class="card-title">Template Identitas Siswa Ala Excel</h2>
+              <p style="font-size:12px; color:#64748b;">Edit langsung di tabel, tambah baris baru, atau salin-tempel (copy-paste) langsung dari Microsoft Excel.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="copyExcelTemplate()">Salin Tabel (TSV)</button>
+              <button class="btn btn-emerald" onclick="downloadExcelXls()">Unduh Template (.XLS)</button>
+              <button class="btn btn-primary" onclick="addBlankStudentRow()">+ Tambah Baris Siswa</button>
+            </div>
+          </div>
+
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px; margin-bottom:16px;">
+            <label class="form-label" style="color:#166534;">Tempel Cepat Dari Excel (NISN | NIPD | Nama Lengkap | L/P | TTL | Nama Wali)</label>
+            <div style="display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap;">
+              <textarea id="excel-paste-box" class="form-control" rows="2" style="flex:1; min-width:240px;" placeholder="Copy baris dari Excel lalu paste (Ctrl+V) di sini..."></textarea>
+              <button class="btn btn-emerald" onclick="applyExcelPaste()" style="height:54px;">Terapkan ke Tabel</button>
+            </div>
+          </div>
+
+          <div class="sheet-wrapper">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th class="th-excel" style="width:42px; text-align:center;">No</th>
+                  <th class="th-excel" style="min-width:120px;">NISN</th>
+                  <th class="th-excel" style="min-width:90px;">NIPD</th>
+                  <th class="th-excel" style="min-width:200px;">Nama Lengkap Peserta Didik</th>
+                  <th class="th-excel" style="width:65px; text-align:center;">L / P</th>
+                  <th class="th-excel" style="width:95px; text-align:center;">Rombel</th>
+                  <th class="th-excel" style="min-width:170px;">Tempat, Tanggal Lahir</th>
+                  <th class="th-excel" style="min-width:160px;">Nama Orang Tua / Wali</th>
+                  <th class="th-excel" style="width:60px; text-align:center;">Hapus</th>
+                </tr>
+              </thead>
+              <tbody id="excel-student-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BANK REFERENSI TP & ATP SD -->
       <section id="tab-tp" class="tab-pane">
         <div class="grid-2">
           <div class="card">
@@ -1748,9 +1770,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 5: INPUT & KONVERSI SKALA PENILAIAN KKTP              -->
-      <!-- ========================================================= -->
+      <!-- TAB 5: INPUT & KONVERSI SKALA PENILAIAN KKTP -->
       <section id="tab-nilai" class="tab-pane">
         <div class="card">
           <div class="card-header">
@@ -1863,9 +1883,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 6: LEGER & CETAK RAPOR                                -->
-      <!-- ========================================================= -->
+      <!-- TAB 6: LEGER & CETAK RAPOR -->
       <section id="tab-leger" class="tab-pane">
         <div class="card">
           <div class="card-header no-print">
@@ -1933,9 +1951,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 7: RENCANA & ARSITEKTUR INTEGRASI                     -->
-      <!-- ========================================================= -->
+      <!-- TAB 7: RENCANA & INTEGRASI -->
       <section id="tab-rencana" class="tab-pane">
         <div class="card">
           <div class="card-header">
@@ -1968,6 +1984,144 @@
               <span class="badge badge-green">Tahap 4 • Kokurikuler P5</span>
               <h3 style="font-size:14px; font-weight:800; margin:10px 0 5px;">Modul Rapor P5 &amp; Ekstrakurikuler</h3>
               <p style="font-size:12px; color:#334155;">Penilaian dimensi Profil Pelajar Pancasila (BB, MB, BSH, SB) serta cetak buku leger induk sekolah lengkap.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: LAPORAN KOKURIKULER & CATATAN WALI KELAS (INTEGRASI RAPORPRO) -->
+      <section id="tab-kokurikuler" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Laporan Kokurikuler &amp; Catatan Wali Kelas (RaporPro)</h2>
+              <p style="font-size:12px; color:#64748b;">Generator otomatis deskripsi 8 Dimensi Profil Lulusan dan catatan wali kelas untuk orang tua, terhubung langsung dengan daftar siswa aktif.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="koku-subtab-gen" class="btn btn-primary" onclick="switchKokuSubTab('gen')">Generator</button>
+              <button type="button" id="koku-subtab-rekap" class="btn btn-outline" onclick="switchKokuSubTab('rekap')">Rekap Kelas (<span id="koku-rekap-count">0</span>)</button>
+            </div>
+          </div>
+
+          <!-- Sub-View: Generator -->
+          <div id="koku-view-gen" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="bobot-panel" style="background:#f8fafc;">
+              <div class="grid-3" style="gap:12px; align-items:end;">
+                <div>
+                  <label class="form-label">Pilih dari Daftar Siswa Rombel</label>
+                  <select id="koku-student-select" class="form-control" style="width:100%; font-weight:700; color:#0f172a;" onchange="onKokuSelectStudent(this.value)"></select>
+                </div>
+                <div>
+                  <label class="form-label">Nama Siswa (Manual / Edit)</label>
+                  <input type="text" id="koku-input-nama" class="form-control" style="width:100%; font-weight:600;" placeholder="Contoh: Aisyah Putri Rahmadani" oninput="renderKokuOutput()">
+                </div>
+                <div>
+                  <label class="form-label">Kelas / Rombel</label>
+                  <input type="text" id="koku-input-kelas" class="form-control" style="width:100%; font-weight:600;" value="Kelas 5">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:16px;">
+              <div style="border:1px solid var(--border); border-radius:14px; padding:16px; background:#ffffff;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span style="font-size:13px; font-weight:800; color:#0f172a;">1. Pilih Proyek Kokurikuler</span>
+                  <span class="badge badge-purple">8 Dimensi Profil Lulusan</span>
+                </div>
+                <div id="koku-proyek-list" style="display:grid; grid-template-columns:1fr; gap:8px;"></div>
+                <div style="margin-top:12px; padding-top:10px; border-top:1px solid #f1f5f9;">
+                  <div style="font-size:11px; font-weight:700; color:#475569; margin-bottom:6px;">Dimensi yang Relevan:</div>
+                  <div id="koku-dimensi-pills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+                  <div style="margin-top:8px; font-size:11.5px; color:#334155; background:#f1f5f9; padding:8px 10px; border-radius:8px;">
+                    <strong>Bentuk Pelaporan:</strong> <span id="koku-pelaporan-text"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="border:1px solid var(--border); border-radius:14px; padding:16px; background:#ffffff;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                    <span style="font-size:13px; font-weight:800; color:#0f172a;">2. Kategori Capaian</span>
+                    <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:11px;" onclick="acakKokuVariasi()">&#8635; Acak Variasi (<span id="koku-var-label">BSH #1</span>)</button>
+                  </div>
+                  <div class="grid-3" style="gap:8px;">
+                    <button type="button" id="koku-cap-SB" class="btn btn-outline" onclick="setKokuCapaian('SB')" style="flex-direction:column; padding:8px;">
+                      <span style="font-weight:800; color:#059669;">SB</span>
+                      <span style="font-size:10px; font-weight:600;">Sangat Berkembang</span>
+                    </button>
+                    <button type="button" id="koku-cap-BSH" class="btn btn-primary" onclick="setKokuCapaian('BSH')" style="flex-direction:column; padding:8px;">
+                      <span style="font-weight:800;">BSH</span>
+                      <span style="font-size:10px; font-weight:600;">Sesuai Harapan</span>
+                    </button>
+                    <button type="button" id="koku-cap-MB" class="btn btn-outline" onclick="setKokuCapaian('MB')" style="flex-direction:column; padding:8px;">
+                      <span style="font-weight:800; color:#d97706;">MB</span>
+                      <span style="font-size:10px; font-weight:600;">Mulai Berkembang</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="border:1px solid #bbf7d0; border-radius:14px; padding:14px; background:#f0fdf4;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:12.5px; font-weight:800; color:#166534;">Deskripsi Kokurikuler</span>
+                    <button type="button" class="btn btn-emerald" style="padding:4px 9px; font-size:11px;" onclick="copyKokuText('koku-output-p5', 'Deskripsi Kokurikuler')">Salin</button>
+                  </div>
+                  <textarea id="koku-output-p5" class="form-control" rows="4" style="width:100%; font-size:12.5px; line-height:1.45;"></textarea>
+                </div>
+
+                <div style="border:1px solid #e9d5ff; border-radius:14px; padding:14px; background:#faf5ff;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:12.5px; font-weight:800; color:#6b21a8;">Catatan Wali Kelas untuk Orang Tua</span>
+                    <button type="button" class="btn btn-primary" style="padding:4px 9px; font-size:11px;" onclick="copyKokuText('koku-output-wk', 'Catatan Wali Kelas')">Salin</button>
+                  </div>
+                  <textarea id="koku-output-wk" class="form-control" rows="4" style="width:100%; font-size:12.5px; line-height:1.45;"></textarea>
+                </div>
+
+                <button type="button" class="btn btn-primary" style="width:100%; padding:11px; font-size:13px;" onclick="simpanKokuSiswa()">+ Simpan ke Rekap Laporan Kokurikuler</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-View: Rekap Kelas -->
+          <div id="koku-view-rekap" style="display:none; flex-direction:column; gap:14px;">
+            <div class="grid-4" style="gap:10px;">
+              <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px;">
+                <div style="font-size:11px; font-weight:700; color:#64748b;">TOTAL SISWA</div>
+                <div id="koku-stat-total" style="font-size:22px; font-weight:800; color:#0f172a;">0</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px;">
+                <div style="font-size:11px; font-weight:700; color:#166534;">SANGAT BERKEMBANG (SB)</div>
+                <div id="koku-stat-sb" style="font-size:22px; font-weight:800; color:#059669;">0</div>
+              </div>
+              <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:12px;">
+                <div style="font-size:11px; font-weight:700; color:#1e40af;">SESUAI HARAPAN (BSH)</div>
+                <div id="koku-stat-bsh" style="font-size:22px; font-weight:800; color:#2563eb;">0</div>
+              </div>
+              <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:12px;">
+                <div style="font-size:11px; font-weight:700; color:#92400e;">MULAI BERKEMBANG (MB)</div>
+                <div id="koku-stat-mb" style="font-size:22px; font-weight:800; color:#d97706;">0</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-emerald" onclick="exportKokuCSV()">Unduh Rekap (CSV / Excel)</button>
+              <button type="button" class="btn btn-outline" onclick="muatContohKoku()">+ Muat 3 Contoh Siswa</button>
+              <button type="button" class="btn btn-rose" onclick="hapusSemuaKoku()">Hapus Semua Rekap</button>
+            </div>
+
+            <div class="sheet-wrapper">
+              <table class="sheet-table">
+                <thead>
+                  <tr>
+                    <th class="th-dark" style="width:40px; text-align:center;">No</th>
+                    <th class="th-dark" style="min-width:150px;">Nama &amp; Kelas</th>
+                    <th class="th-dark" style="min-width:160px;">Proyek &amp; Capaian</th>
+                    <th class="th-dark" style="min-width:240px;">Deskripsi Kokurikuler</th>
+                    <th class="th-dark" style="min-width:240px;">Catatan Wali Kelas</th>
+                    <th class="th-dark" style="width:70px; text-align:center;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="koku-rekap-tbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2131,6 +2285,26 @@
     }).join('');
   }
 
+  function renderUserAccountsTable() {
+    const tbody = $id('user-accounts-tbody');
+    const badge = $id('acc-count-badge');
+    if (badge) badge.textContent = `${userAccounts.length} Akun Aktif`;
+    if (!tbody) return;
+    tbody.innerHTML = userAccounts.map((acc, idx) => `
+      <tr>
+        <td style="text-align:center; font-weight:700; color:#475569;">${idx + 1}</td>
+        <td style="font-weight:700; color:#0f172a;">${acc.username}</td>
+        <td>
+          <input type="text" class="form-control" style="width:100%; padding:5px 8px; font-size:12px;" value="${acc.password.replace(/"/g, '&quot;')}" onchange="updateUserAccountPassword(${idx}, this.value)">
+        </td>
+        <td><span class="badge badge-blue">${roleConfigs[acc.role]?.roleLabel || acc.role}</span></td>
+        <td style="text-align:center;">
+          <button type="button" class="btn btn-rose" style="padding:4px 9px; font-size:11px; border-radius:7px;" onclick="deleteUserAccount(${idx})">Hapus</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
   function saveUserAccount() {
     const username = ($id('acc-username')?.value || '').trim();
     const password = ($id('acc-password')?.value || '').trim();
@@ -2224,6 +2398,7 @@
         tp: ['Bank Referensi TP & ATP SD', 'Kelola Tujuan Pembelajaran wajib, Bahasa Inggris, Muatan Lokal & Koding/AI'],
         nilai: ['Input & Konversi Skala Penilaian KKTP', 'Spreadsheet input nilai harian/TP, tugas, praktik, STS, ASAS & penyesuaian rentang KKTP'],
         leger: ['Leger Capaian Kompetensi & Cetak Rapor', 'Rekap nilai, peringkat kelas otomatis, rapor per siswa & deskripsi capaian kompetensi'],
+        kokurikuler: ['Laporan Kokurikuler & Catatan Wali Kelas', 'Generator otomatis 8 Dimensi Profil Lulusan dan catatan wali kelas untuk orang tua'],
         rencana: ['Rencana & Arsitektur Integrasi', 'Peta jalan sinkronisasi Dapodik & e-Rapor SD Negeri 1 Tamanharjo']
       };
       if (titles[tabName]) {
@@ -2527,23 +2702,6 @@
     auditLogs.unshift({ text, time: `${hh}:${mm}` });
   }
 
-  function fillDemoLogin(roleKey) {
-    const presets = {
-      admin: { nip: 'operator.20516967', pass: 'tamanharjo2026', role: 'admin' },
-      guru5: { nip: '198605142010011008', pass: 'kelas5jaya', role: 'guru5' },
-      guru4: { nip: '198908212014022003', pass: 'kelas4hebat', role: 'guru4' },
-      mapel_inggris: { nip: '199103122019032011', pass: 'englishsd', role: 'mapel_inggris' },
-      mapel_pai: { nip: '198504102011011005', pass: 'paisdn1', role: 'mapel_pai' },
-      mapel_pjok: { nip: '198811042015031004', pass: 'pjoksehat', role: 'mapel_pjok' },
-      mapel_koding: { nip: '199409192022031007', pass: 'kodingai', role: 'mapel_koding' }
-    };
-    const p = presets[roleKey] || presets.admin;
-    currentRole = p.role;
-    setSafeValue('login-nip', p.nip);
-    setSafeValue('login-pass', p.pass);
-    showToast(`Akun ${roleConfigs[p.role].name} dipilih. Klik Masuk ke Ruang Kerja.`, 'info');
-  }
-
   function handleLoginSubmit() {
     const alertBox = $id('login-alert-box');
     const nip = ($id('login-nip')?.value || '').trim();
@@ -2781,17 +2939,6 @@
     renderAll();
     const saved = loadSessionState();
     if (saved && saved.isLoggedIn) saveSessionState(true);
-  }
-
-  function changeMapel(mKey) {
-    const allowedMapels = getAllowedMapelsForRoleAndClass(currentRole, currentKelas);
-    if (!allowedMapels.includes(mKey)) {
-      showToast('Mata pelajaran tidak tersedia untuk kelas atau peran aktif ini.', 'warn');
-      return;
-    }
-    currentMapel = mKey;
-    syncSelectorsAndProfile();
-    renderAll();
   }
 
   function syncSelectorsAndProfile() {
@@ -3718,7 +3865,6 @@
         </html>
       `;
 
-      // 1. Coba buka jendela baru untuk Print Preview (paling stabil di semua browser)
       const printWin = window.open('', '_blank', 'width=1100,height=750');
       if (printWin) {
         printWin.document.open();
@@ -3728,7 +3874,6 @@
         return;
       }
 
-      // 2. Fallback menggunakan hidden iframe jika pop-up diblokir
       let printFrame = $id('sinilai-print-frame');
       if (printFrame) printFrame.remove();
       printFrame = document.createElement('iframe');
@@ -3855,11 +4000,352 @@
     try { renderLeger(); } catch (e) { console.warn(e); }
     try { renderUserAccountsTable(); } catch (e) { console.warn(e); }
     try { renderTeacherNamesTable(); } catch (e) { console.warn(e); }
+    try { renderKokurikuler(); } catch (e) { console.warn(e); }
   }
 
-  // =========================================================
-  // BACKUP & RESTORE DATABASE WEB KESELURUHAN (.JSON)
-  // =========================================================
+  // =========================================================================
+  // MODUL KOKURIKULER & CATATAN WALI KELAS (INTEGRASI RAPORPRO)
+  // =========================================================================
+  const KOKU_STORAGE_KEY = 'sinilai_raporpro_koku_v1';
+  const KOKU_PROYEK = [
+    {
+      id: 'zero_waste',
+      judul: 'Duta Zero Waste (Bank Sampah & Eco-Brick)',
+      pendek: 'Duta Zero Waste',
+      dimensi: ['Kewargaan', 'Penalaran Kritis', 'Kreativitas', 'Kolaborasi'],
+      pelaporan: 'Produk eco-brick/karya daur ulang, sudut taman eco-brick, dan kampanye pengurangan plastik sekali pakai di kelas.',
+      variasi: {
+        SB: [
+          '{nama} menunjukkan perkembangan yang sangat baik dalam proyek Duta Zero Waste. Ia sangat antusias memilah sampah plastik, kreatif mengolah limbah menjadi eco-brick yang fungsional, serta mampu memimpin diskusi kelompok dengan penuh tanggung jawab.',
+          '{nama} sangat menonjol dalam kepedulian lingkungan selama kegiatan Bank Sampah & Eco-Brick. Ia mampu menganalisis dampak sampah plastik secara kritis, menghasilkan karya yang rapi, dan konsisten membawa botol minum sendiri.'
+        ],
+        BSH: [
+          '{nama} mengikuti proyek Duta Zero Waste (Bank Sampah & Eco-Brick) dengan baik. Ia mampu memahami cara memilah sampah organik dan anorganik serta berhasil membuat karya daur ulang sesuai arahan kelompoknya.',
+          '{nama} menunjukkan sikap peduli lingkungan yang baik selama kegiatan berlangsung. Ia aktif mengumpulkan plastik untuk eco-brick, bekerja sama secara harmonis, dan turut menjaga kebersihan area kerja.'
+        ],
+        MB: [
+          '{nama} mulai menunjukkan ketertarikan dalam kegiatan memilah sampah dan membuat eco-brick. Dengan pendampingan guru, ia mampu menyelesaikan tugas kelompok dan terus didorong agar lebih teliti mengurangi plastik sekali pakai.',
+          '{nama} mulai memahami pentingnya menjaga kebersihan lingkungan melalui bank sampah sekolah. Dengan bimbingan, ia dapat mengikuti tahapan praktik dengan baik dan diharapkan dapat meningkatkan kemandiriannya.'
+        ]
+      }
+    },
+    {
+      id: 'kebun_mini',
+      judul: 'Kebun Mini & Apotek Hidup Sekolah',
+      pendek: 'Kebun Mini & TOGA',
+      dimensi: ['Keimanan & Ketakwaan', 'Kesehatan', 'Kolaborasi', 'Kemandirian'],
+      pelaporan: 'Panen bersama, bazar sayur mini kelas, portofolio foto perawatan, atau buku catatan pengamatan pertumbuhan tanaman.',
+      variasi: {
+        SB: [
+          '{nama} menunjukkan perkembangan yang sangat baik dalam proyek Kebun Mini & Apotek Hidup Sekolah. Ia disiplin menjalankan jadwal piket penyiraman, telaten merawat tanaman, dan mengajak teman mensyukuri alam sebagai wujud keimanan.'
+        ],
+        BSH: [
+          '{nama} mengikuti seluruh rangkaian proyek Kebun Mini & Apotek Hidup Sekolah dengan baik. Ia mampu menanam dan menyiram tanaman sesuai jadwal, bekerja sama dengan kelompok, serta memahami manfaat tanaman bagi kesehatan.'
+        ],
+        MB: [
+          '{nama} mulai menunjukkan ketertarikan dalam kegiatan Kebun Mini & Apotek Hidup. Dengan pendampingan guru, ia dapat ikut menyiram tanaman dan terus didorong agar lebih konsisten menjalankan jadwal piketnya.'
+        ]
+      }
+    },
+    {
+      id: 'market_day',
+      judul: 'Pasar Kreatif & Wirausaha Cilik (Market Day)',
+      pendek: 'Market Day',
+      dimensi: ['Kreativitas', 'Komunikasi', 'Kemandirian', 'Kolaborasi'],
+      pelaporan: 'Acara Market Day sekolah, produk kreasi sehat/karya tangan, poster promosi, dan laporan sederhana hasil penjualan kelompok.',
+      variasi: {
+        SB: [
+          '{nama} menunjukkan perkembangan yang sangat membanggakan dalam proyek Market Day. Ia kreatif merancang produk dan poster promosi, percaya diri berkomunikasi menawarkan barang, serta jujur dan teliti dalam pencatatan penjualan.'
+        ],
+        BSH: [
+          '{nama} mengikuti proyek Pasar Kreatif & Wirausaha Cilik dengan baik. Ia aktif membantu pembuatan produk, mampu melayani pembeli dengan santun, serta bekerja sama kompak bersama kelompoknya.'
+        ],
+        MB: [
+          '{nama} mulai menunjukkan keberanian dalam kegiatan Market Day. Dengan pendampingan guru dan teman, ia dapat membantu menata produk, serta terus didorong agar lebih percaya diri berkomunikasi dengan pembeli.'
+        ]
+      }
+    },
+    {
+      id: 'budaya_tradisional',
+      judul: 'Jelajah Budaya & Permainan Tradisional',
+      pendek: 'Jelajah Budaya',
+      dimensi: ['Kewargaan', 'Kesehatan', 'Kolaborasi', 'Komunikasi'],
+      pelaporan: 'Festival permainan tradisional antarkelas, praktik permainan di halaman sekolah, atau buku mini panduan cara bermain.',
+      variasi: {
+        SB: [
+          '{nama} menunjukkan perkembangan yang sangat baik dalam proyek Jelajah Budaya & Permainan Tradisional. Ia antusias mempraktikkan permainan daerah, sportif saat bermain, dan mampu menjelaskan aturan permainan kepada teman dengan jelas.'
+        ],
+        BSH: [
+          '{nama} mengikuti proyek Jelajah Budaya & Permainan Tradisional dengan baik. Ia memahami aturan permainan daerah, bekerja sama sportif bersama tim, serta tampak gembira dan aktif bergerak di luar kelas.'
+        ],
+        MB: [
+          '{nama} mulai menunjukkan ketertarikan pada permainan tradisional Nusantara. Dengan bimbingan guru, ia dapat mengikuti aturan permainan sederhana dan terus didorong agar lebih percaya diri bergabung aktif bersama tim.'
+        ]
+      }
+    },
+    {
+      id: 'anti_bullying',
+      judul: 'Sekolah Ramah & Anti-Perundungan',
+      pendek: 'Anti-Perundungan',
+      dimensi: ['Keimanan & Ketakwaan', 'Kewargaan', 'Penalaran Kritis', 'Komunikasi'],
+      pelaporan: 'Deklarasi kelas ramah anak, pameran poster/komik anti-perundungan di mading sekolah, atau pentas drama singkat (roleplay).',
+      variasi: {
+        SB: [
+          '{nama} menunjukkan perkembangan yang sangat membanggakan dalam proyek Sekolah Ramah & Anti-Perundungan. Ia memiliki empati tinggi, aktif mengkampanyekan sikap saling menghargai, serta percaya diri menyampaikan pesan kebaikan melalui poster.'
+        ],
+        BSH: [
+          '{nama} mengikuti proyek Sekolah Ramah & Anti-Perundungan dengan baik. Ia memahami pentingnya menghormati perbedaan, mampu membuat poster ajakan berteman baik, serta berbicara sopan kepada guru dan teman.'
+        ],
+        MB: [
+          '{nama} mulai memahami makna berteman baik dan menghindari kata-kata yang menyakiti. Dengan pendampingan guru, ia dapat menyelesaikan poster sederhana dan terus dibiasakan lebih peka terhadap perasaan teman.'
+        ]
+      }
+    }
+  ];
+
+  const KOKU_CATATAN_WK = {
+    SB: [
+      'Terima kasih atas semangat belajar dan keteladanan {nama} sepanjang semester ini. Sikap sopan, kedisiplinan, dan rasa ingin tahunya sangat membanggakan. Mohon Bapak/Ibu terus memberikan dukungan di rumah agar potensi {nama} semakin berkembang optimal.',
+      'Selamat atas capaian yang sangat baik, {nama}! Konsistensi dalam menyelesaikan tugas dan kepeduliannya terhadap teman membuat suasana kelas lebih hangat. Terima kasih kepada Bapak/Ibu atas pendampingan luar biasa di rumah.'
+    ],
+    BSH: [
+      '{nama} telah mengikuti seluruh kegiatan belajar semester ini dengan baik dan bertanggung jawab. Sikap ramahnya patut diapresiasi. Kami mengajak Bapak/Ibu untuk terus memotivasi {nama} agar semakin percaya diri dan gemar membaca di rumah.',
+      'Terima kasih {nama} atas usaha dan kerja kerasnya selama satu semester ini. Perkembangan belajar dan kedisiplinannya sudah sesuai harapan. Dengan dukungan rutin dari Bapak/Ibu di rumah, {nama} tentu dapat meraih hasil lebih gemilang.'
+    ],
+    MB: [
+      '{nama} memiliki potensi baik dan sikap ramah di sekolah. Semester ini ia mulai menunjukkan kemajuan dalam beberapa kegiatan. Mohon kerja sama Bapak/Ibu di rumah untuk memberikan pendampingan hangat dan teratur agar {nama} semakin percaya diri.',
+      'Terima kasih atas semangat {nama} selama belajar di kelas. Ke depannya, ia perlu terus didorong agar lebih fokus dan disiplin menyelesaikan tugas. Pujian atas usaha kecilnya dari Bapak/Ibu di rumah akan sangat berarti bagi {nama}.'
+    ]
+  };
+
+  let kokuRekap = [];
+  let kokuSelectedProyekId = 'zero_waste';
+  let kokuSelectedCapaian = 'BSH';
+  let kokuVariasiIndex = 0;
+
+  function loadKokuStorage() {
+    try {
+      const raw = localStorage.getItem(KOKU_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) kokuRekap = parsed;
+      }
+    } catch (_) {
+      kokuRekap = [];
+    }
+  }
+
+  function saveKokuStorage() {
+    try {
+      localStorage.setItem(KOKU_STORAGE_KEY, JSON.stringify(kokuRekap));
+    } catch (_) {}
+  }
+
+  function switchKokuSubTab(mode) {
+    const isGen = mode === 'gen';
+    const vGen = $id('koku-view-gen');
+    const vRekap = $id('koku-view-rekap');
+    const bGen = $id('koku-subtab-gen');
+    const bRekap = $id('koku-subtab-rekap');
+    if (vGen) vGen.style.display = isGen ? 'flex' : 'none';
+    if (vRekap) vRekap.style.display = isGen ? 'none' : 'flex';
+    if (bGen) bGen.className = isGen ? 'btn btn-primary' : 'btn btn-outline';
+    if (bRekap) bRekap.className = !isGen ? 'btn btn-primary' : 'btn btn-outline';
+    if (!isGen) renderKokuRekap();
+  }
+
+  function onKokuSelectStudent(name) {
+    if (name) {
+      setSafeValue('koku-input-nama', name);
+      renderKokuOutput();
+    }
+  }
+
+  function setKokuProyek(id) {
+    kokuSelectedProyekId = id;
+    kokuVariasiIndex = 0;
+    renderKokuProyekList();
+    renderKokuOutput();
+  }
+
+  function setKokuCapaian(cap) {
+    kokuSelectedCapaian = cap;
+    kokuVariasiIndex = 0;
+    ['SB', 'BSH', 'MB'].forEach(c => {
+      const btn = $id(`koku-cap-${c}`);
+      if (btn) btn.className = c === cap ? 'btn btn-primary' : 'btn btn-outline';
+    });
+    renderKokuOutput();
+  }
+
+  function acakKokuVariasi() {
+    kokuVariasiIndex++;
+    renderKokuOutput();
+    showToast('Variasi kalimat diperbarui.', 'info');
+  }
+
+  function renderKokuProyekList() {
+    setSafeHTML('koku-proyek-list', KOKU_PROYEK.map(p => {
+      const active = p.id === kokuSelectedProyekId;
+      return `
+        <button type="button" onclick="setKokuProyek('${p.id}')" style="text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid ${active ? '#2563eb' : '#e2e8f0'}; background:${active ? '#eff6ff' : '#f8fafc'}; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:#0f172a;">${p.pendek}</div>
+            <div style="font-size:11px; color:#64748b;">${p.dimensi.slice(0, 2).join(' • ')}</div>
+          </div>
+          ${active ? '<span class="badge badge-blue">Aktif</span>' : ''}
+        </button>
+      `;
+    }).join(''));
+  }
+
+  function renderKokuOutput() {
+    const p = KOKU_PROYEK.find(x => x.id === kokuSelectedProyekId) || KOKU_PROYEK[0];
+    const nama = ($id('koku-input-nama')?.value || '').trim() || 'Ananda';
+    const listP5 = p.variasi[kokuSelectedCapaian] || p.variasi.BSH;
+    const listWK = KOKU_CATATAN_WK[kokuSelectedCapaian] || KOKU_CATATAN_WK.BSH;
+    const idxP5 = kokuVariasiIndex % listP5.length;
+    const idxWK = kokuVariasiIndex % listWK.length;
+
+    setSafeHTML('koku-dimensi-pills', p.dimensi.map(d => `<span class="badge badge-purple">${d}</span>`).join(''));
+    setSafeText('koku-pelaporan-text', p.pelaporan);
+    setSafeText('koku-var-label', `${kokuSelectedCapaian} #${idxP5 + 1}`);
+    setSafeValue('koku-output-p5', listP5[idxP5].replaceAll('{nama}', nama));
+    setSafeValue('koku-output-wk', listWK[idxWK].replaceAll('{nama}', nama));
+  }
+
+  function copyKokuText(elId, label) {
+    const text = $id(elId)?.value || '';
+    if (!text.trim()) {
+      showToast('Teks masih kosong.', 'warn');
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(`${label} berhasil disalin!`, 'success');
+  }
+
+  function simpanKokuSiswa() {
+    const nama = ($id('koku-input-nama')?.value || '').trim();
+    if (!nama) {
+      showToast('Isi nama siswa terlebih dahulu.', 'warn');
+      return;
+    }
+    const p = KOKU_PROYEK.find(x => x.id === kokuSelectedProyekId) || KOKU_PROYEK[0];
+    kokuRekap.push({
+      nama,
+      kelas: ($id('koku-input-kelas')?.value || getKelasMeta(currentKelas).label).trim(),
+      proyekJudul: p.judul,
+      dimensi: p.dimensi,
+      capaian: kokuSelectedCapaian,
+      deskripsiP5: ($id('koku-output-p5')?.value || '').trim(),
+      catatanWK: ($id('koku-output-wk')?.value || '').trim()
+    });
+    saveKokuStorage();
+    kokuVariasiIndex++;
+    renderKokuRekap();
+    renderKokuOutput();
+    showToast(`Laporan kokurikuler ${nama} tersimpan!`, 'success');
+  }
+
+  function hapusKokuSiswa(idx) {
+    kokuRekap.splice(idx, 1);
+    saveKokuStorage();
+    renderKokuRekap();
+    showToast('Data siswa dihapus dari rekap.', 'warn');
+  }
+
+  function hapusSemuaKoku() {
+    if (kokuRekap.length === 0) return;
+    kokuRekap = [];
+    saveKokuStorage();
+    renderKokuRekap();
+    showToast('Semua rekap kokurikuler dibersihkan.', 'warn');
+  }
+
+  function muatContohKoku() {
+    const kLabel = getKelasMeta(currentKelas).label;
+    [
+      { nama: 'Aisyah Putri Rahmadani', proyekId: 'zero_waste', capaian: 'SB' },
+      { nama: 'Bima Pratama Wijaya', proyekId: 'kebun_mini', capaian: 'BSH' },
+      { nama: 'Citra Kirana Sari', proyekId: 'market_day', capaian: 'MB' }
+    ].forEach(c => {
+      const p = KOKU_PROYEK.find(x => x.id === c.proyekId);
+      kokuRekap.push({
+        nama: c.nama,
+        kelas: kLabel,
+        proyekJudul: p.judul,
+        dimensi: p.dimensi,
+        capaian: c.capaian,
+        deskripsiP5: p.variasi[c.capaian][0].replaceAll('{nama}', c.nama),
+        catatanWK: KOKU_CATATAN_WK[c.capaian][0].replaceAll('{nama}', c.nama)
+      });
+    });
+    saveKokuStorage();
+    renderKokuRekap();
+    showToast('3 contoh siswa kokurikuler ditambahkan!', 'success');
+  }
+
+  function renderKokuRekap() {
+    setSafeText('koku-rekap-count', kokuRekap.length);
+    setSafeText('koku-stat-total', kokuRekap.length);
+    setSafeText('koku-stat-sb', kokuRekap.filter(s => s.capaian === 'SB').length);
+    setSafeText('koku-stat-bsh', kokuRekap.filter(s => s.capaian === 'BSH').length);
+    setSafeText('koku-stat-mb', kokuRekap.filter(s => s.capaian === 'MB').length);
+
+    if (kokuRekap.length === 0) {
+      setSafeHTML('koku-rekap-tbody', `<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Rekap masih kosong. Tambahkan dari tab Generator atau klik <strong>+ Muat 3 Contoh Siswa</strong>.</td></tr>`);
+      return;
+    }
+
+    setSafeHTML('koku-rekap-tbody', kokuRekap.map((s, idx) => {
+      const bCls = s.capaian === 'SB' ? 'badge-green' : s.capaian === 'BSH' ? 'badge-blue' : 'badge-amber';
+      return `
+        <tr>
+          <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+          <td><div style="font-weight:700;">${s.nama}</div><div style="font-size:11px; color:#64748b;">${s.kelas}</div></td>
+          <td><span class="badge ${bCls}">${s.capaian}</span><div style="font-size:11px; color:#334155; margin-top:4px;">${s.proyekJudul}</div></td>
+          <td style="font-size:11.5px; line-height:1.45;">${s.deskripsiP5}</td>
+          <td style="font-size:11.5px; line-height:1.45;">${s.catatanWK}</td>
+          <td style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:4px 8px; font-size:11px;" onclick="hapusKokuSiswa(${idx})">Hapus</button></td>
+        </tr>
+      `;
+    }).join(''));
+  }
+
+  function exportKokuCSV() {
+    if (kokuRekap.length === 0) {
+      showToast('Tidak ada data rekap untuk diekspor.', 'warn');
+      return;
+    }
+    const headers = ['No', 'Nama Siswa', 'Kelas', 'Proyek Kokurikuler', 'Capaian', 'Dimensi Profil Lulusan', 'Deskripsi Kokurikuler', 'Catatan Wali Kelas'];
+    const esc = v => `"${String(v ?? '').replaceAll('"', '""')}"`;
+    const rows = kokuRekap.map((s, i) => [i + 1, s.nama, s.kelas, s.proyekJudul, s.capaian, (s.dimensi || []).join('; '), s.deskripsiP5, s.catatanWK]);
+    const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Rekap_Kokurikuler_SDN1Tamanharjo_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('File CSV rekap kokurikuler berhasil diunduh!', 'success');
+  }
+
+  function renderKokurikuler() {
+    const db = getActiveClassDB(currentKelas);
+    const kLabel = getKelasMeta(currentKelas).label;
+    setSafeValue('koku-input-kelas', kLabel);
+    setSafeHTML('koku-student-select', `<option value="">-- Pilih Siswa ${kLabel} --</option>` + (db.students || []).map(s => `<option value="${s.name.replace(/"/g, '&quot;')}">${s.name}</option>`).join(''));
+    renderKokuProyekList();
+    renderKokuOutput();
+    renderKokuRekap();
+  }
+
   function backupDatabaseJson() {
     try {
       const payload = {
@@ -3957,6 +4443,7 @@
   function bootstrapApp() {
     loadUserAccounts();
     loadRoleNames();
+    loadKokuStorage();
     initPeriodData('2026/2027', 'Ganjil', false);
     initPeriodData('2025/2026', 'Ganjil', true);
 
@@ -3990,14 +4477,11 @@
   }
 </script>
 
-<!-- ===================================================================== -->
-<!-- INTEGRASI REAL-TIME CLOUD FIREBASE FIRESTORE                          -->
-<!-- ===================================================================== -->
+<!-- INTEGRASI REAL-TIME CLOUD FIREBASE FIRESTORE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  // Konfigurasi Firebase Resmi SD Negeri 1 Tamanharjo
   const firebaseConfig = {
     apiKey: "AIzaSyAOh0-PY3ABSbzCC1LItK6axgN1_3YIUZw",
     authDomain: "sinilai-sdn1tamanharjo.firebaseapp.com",
@@ -4020,7 +4504,6 @@
     } catch (_) {}
   }
 
-  // Simpan seluruh database ke Cloud Firestore (dengan jeda 1 detik agar hemat kuota)
   window.scheduleCloudSave = function() {
     if (!db || isApplyingRemote) return;
     updateCloudStatusText('Menyimpan ke Cloud...');
@@ -4034,7 +4517,8 @@
           periodStoreJSON: JSON.stringify(periodStore),
           auditLogsJSON: JSON.stringify(auditLogs.slice(0, 50)),
           userAccountsJSON: JSON.stringify(userAccounts),
-          roleNamesJSON: JSON.stringify(getRoleNamesMap())
+          roleNamesJSON: JSON.stringify(getRoleNamesMap()),
+          kokuRekapJSON: JSON.stringify(kokuRekap)
         };
         await setDoc(doc(db, CLOUD_DOC_PATH, "master_db"), payload);
         updateCloudStatusText('Tersimpan di Cloud: ' + new Date().toLocaleTimeString('id-ID'));
@@ -4049,7 +4533,6 @@
     const app = initializeApp(firebaseConfig);
     db = getFirestore(app);
 
-    // Dengarkan perubahan data secara real-time dari server Firebase
     onSnapshot(
       doc(db, CLOUD_DOC_PATH, "master_db"),
       (snap) => {
@@ -4093,6 +4576,14 @@
                   persistRoleNames();
                 }
               }
+              if (data.kokuRekapJSON) {
+                const remoteKoku = JSON.parse(data.kokuRekapJSON);
+                if (Array.isArray(remoteKoku)) {
+                  kokuRekap.length = 0;
+                  remoteKoku.forEach(item => kokuRekap.push(item));
+                  saveKokuStorage();
+                }
+              }
               syncSelectorsAndProfile();
               renderAll();
               updateCloudStatusText('Sinkron Real-Time: ' + new Date().toLocaleTimeString('id-ID'));
@@ -4103,7 +4594,6 @@
             }
           }
         } else {
-          // Jika database cloud masih kosong, unggah data awal secara otomatis
           window.scheduleCloudSave();
         }
       },
@@ -4113,7 +4603,6 @@
       }
     );
 
-    // Hubungkan otomatis ke fungsi-fungsi yang mengubah data
     const wrapSave = (fnName) => {
       const orig = window[fnName];
       if (typeof orig === 'function') {
@@ -4142,7 +4631,11 @@
       'saveUserAccount',
       'updateUserAccountPassword',
       'deleteUserAccount',
-      'updateTeacherName'
+      'updateTeacherName',
+      'simpanKokuSiswa',
+      'hapusKokuSiswa',
+      'hapusSemuaKoku',
+      'muatContohKoku'
     ].forEach(wrapSave);
 
   } catch (initErr) {
